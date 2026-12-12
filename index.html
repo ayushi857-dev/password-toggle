@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Toggle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="icon-lock">🔐</div>
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to continue to your dashboard</p>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="user">Username or email</label>
+        <div class="input"><input id="user" autocomplete="username" /></div>
+      </div>
+      <div class="field">
+        <label for="pass">Password</label>
+        <div class="input" id="passWrap">
+          <input id="pass" type="password" autocomplete="current-password" />
+          <button type="button" class="toggle" id="toggle" aria-label="Show password"><span class="eye">👁</span></button>
+        </div>
+        <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
+        <div class="hint" id="hint"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="remember" /> Remember me</label>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

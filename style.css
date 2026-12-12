@@ -1,0 +1,30 @@
+    :root { --bg:#0b1020; --card:rgba(255,255,255,.05); --border:rgba(255,255,255,.12); --text:#eef2ff; --muted:#98a2c3; --a:#38bdf8; --b:#6366f1; --ok:#34d399; --bad:#fb7185; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",system-ui,sans-serif; background:radial-gradient(800px 500px at 0% 0%,rgba(56,189,248,.25),transparent 60%),radial-gradient(800px 500px at 100% 100%,rgba(99,102,241,.25),transparent 60%),var(--bg); color:var(--text); min-height:100vh; display:grid; place-items:center; padding:24px; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    @keyframes shake { 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+    @keyframes shine { 0%{left:-100%} 100%{left:150%} }
+    .card { width:100%; max-width:420px; padding:36px 30px; border-radius:28px; background:var(--card); border:1px solid var(--border); backdrop-filter:blur(18px); box-shadow:0 30px 60px rgba(0,0,0,.45); animation:fadeUp .6s ease both; }
+    .icon-lock { width:64px; height:64px; margin:0 auto 14px; border-radius:20px; display:grid; place-items:center; font-size:1.8rem; background:linear-gradient(135deg,var(--a),var(--b)); box-shadow:0 12px 30px rgba(56,189,248,.35); }
+    h1 { text-align:center; font-size:1.5rem; }
+    .sub { text-align:center; color:var(--muted); margin:6px 0 24px; font-size:.92rem; }
+    .field { margin-bottom:14px; }
+    label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:6px; }
+    .input { position:relative; }
+    .input input { width:100%; padding:14px 50px 14px 16px; border-radius:14px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text); font:inherit; outline:none; transition:.25s; }
+    .input input:focus { border-color:var(--a); box-shadow:0 0 0 4px rgba(56,189,248,.2); }
+    .input.bad input { border-color:var(--bad); animation:shake .4s; }
+    .toggle { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:36px; height:36px; border:none; border-radius:10px; background:rgba(255,255,255,.07); color:var(--text); cursor:pointer; display:grid; place-items:center; transition:.25s; }
+    .toggle:hover { background:linear-gradient(135deg,var(--a),var(--b)); }
+    .eye { transition:transform .3s; display:inline-block; }
+    .toggle.on .eye { transform:scale(1.15); }
+    .meter { display:flex; gap:6px; margin-top:10px; }
+    .meter i { flex:1; height:6px; border-radius:999px; background:rgba(255,255,255,.08); transition:background .4s; }
+    .hint { font-size:.8rem; color:var(--muted); margin-top:8px; min-height:1.2em; }
+    .btn { position:relative; overflow:hidden; width:100%; margin-top:14px; padding:14px; border:none; border-radius:14px; color:#fff; font:inherit; font-weight:700; cursor:pointer; background:linear-gradient(135deg,var(--a),var(--b)); box-shadow:0 12px 26px rgba(56,189,248,.3); transition:transform .2s; }
+    .btn::after { content:""; position:absolute; top:0; left:-100%; width:50%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent); }
+    .btn:hover { transform:translateY(-2px); }
+    .btn:hover::after { animation:shine .8s; }
+    .check { display:flex; align-items:center; gap:8px; font-size:.85rem; color:var(--muted); margin-top:14px; cursor:pointer; user-select:none; }
+    .check input { accent-color:var(--a); width:16px; height:16px; }
+  
